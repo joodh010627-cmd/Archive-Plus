@@ -51,7 +51,14 @@ export function App() {
       <main>
         <AdHero />
 
-        <div className="shell mt-10 grid gap-10 md:mt-14 lg:grid-cols-[minmax(0,1fr)_324px] lg:gap-14 xl:gap-16">
+        {/*
+          `minmax(0,…)` on the single-column track too, not just at lg: grid
+          items default to `min-width: auto`, so the column floors at the
+          widest child's min-content. The feed's full-bleed `-mx-5` chip
+          scroller measures 365px there, which pushed the track 30px past the
+          335px shell and clipped every row's right edge on phones.
+        */}
+        <div className="shell mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 md:mt-14 lg:grid-cols-[minmax(0,1fr)_324px] lg:gap-14 xl:gap-16">
           <LatestFeed filter={filter} onFilterChange={setFilter} />
           <Sidebar />
         </div>
