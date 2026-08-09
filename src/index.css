@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    @apply bg-ink text-canvas;
+  }
+}
+
+@layer components {
+  /* ~1440px content area; gutters grow on ultrawide rather than stretching. */
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 md:px-10 xl:px-14 2xl:px-20;
+  }
+
+  /*
+   * Display tier — Bebas Neue at 0.9 line-height, uppercase. Reserved for
+   * campaign lockups. 96px desktop -> 64px tablet -> 48px mobile per the spec.
+   */
+  .t-display {
+    @apply font-display uppercase;
+    font-size: clamp(2.75rem, 7.2vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -0.005em;
+    font-weight: 400;
+  }
+
+  .t-display-sm {
+    @apply font-display uppercase;
+    font-size: clamp(2rem, 4.6vw, 3.5rem);
+    line-height: 0.9;
+    font-weight: 400;
+  }
+
+  /* 32px / 500 / 1.2 — every section header on the page. */
+  .t-heading-xl {
+    @apply text-[22px] font-medium leading-[1.2] tracking-[-0.01em] md:text-[28px] lg:text-[32px];
+  }
+
+  .t-heading-lg {
+    @apply text-[19px] font-medium leading-[1.2] tracking-[-0.01em] md:text-[24px];
+  }
+
+  .t-heading-md {
+    @apply text-[16px] font-medium leading-[1.5];
+  }
+
+  .t-body {
+    @apply text-[15px] font-normal leading-[1.6] md:text-[16px];
+  }
+
+  .t-body-strong {
+    @apply text-[15px] font-medium leading-[1.5] md:text-[16px];
+  }
+
+  .t-caption {
+    @apply text-[13px] font-medium leading-[1.5] md:text-[14px];
+  }
+
+  .t-caption-sm {
+    @apply text-[12px] font-medium leading-[1.5];
+  }
+
+  .t-utility {
+    @apply text-[10px] font-medium leading-[1.75] md:text-[11px];
+  }
+
+  /*
+   * Buttons. Pill or icon-circular — the entire shape vocabulary, per the
+   * design doc's "Don't introduce a third button shape".
+   */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill text-[14px] font-medium
+           leading-[1.5] transition-transform duration-200 ease-smooth active:scale-[0.97]
+           md:text-[16px];
+  }
+
+  .btn-primary {
+    @apply btn bg-ink px-6 py-3 text-canvas hover:bg-charcoal md:px-8 md:py-3.5;
+  }
+
+  .btn-secondary {
+    @apply btn bg-cloud px-6 py-3 text-ink hover:bg-hairline-soft md:px-8 md:py-3.5;
+  }
+
+  /* The crisp white pill anchored bottom-left of every full-bleed image tile. */
+  .btn-on-image {
+    @apply btn bg-canvas px-5 py-2.5 text-ink hover:bg-cloud md:px-6 md:py-3;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full
+           text-ink transition-colors duration-200 hover:bg-cloud;
+  }
+
+  .chip {
+    @apply inline-flex shrink-0 items-center gap-1.5 rounded-pill border border-hairline
+           bg-canvas px-4 py-2 text-[13px] font-medium text-ink transition-colors duration-200
+           hover:border-ink md:text-[14px];
+  }
+
+  /* Active filter chips flip fully inverted — no middle state. */
+  .chip-active {
+    @apply border-ink bg-ink text-canvas hover:border-ink;
+  }
+
+  .hairline-top {
+    @apply border-t border-hairline;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .clamp-2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .clamp-3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  /* Grain over the flat editorial fills so large blocks don't read as plastic. */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.28;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-drawer-in,
+  .animate-fade-in {
+    animation: none;
+  }
+}
